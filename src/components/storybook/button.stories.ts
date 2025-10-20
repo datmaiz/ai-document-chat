@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Button } from './button'
+import { Button } from '@/components/ui/button'
 
 const meta = {
   title: 'Form/Button',
@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>
 
 export const Primary: Story = {
   args: {
-    variant: 'primary',
+    variant: 'default',
     children: 'Primary Button',
   },
 }
@@ -30,38 +30,30 @@ export const Secondary: Story = {
   },
 }
 
-export const Danger: Story = {
+export const Destructive: Story = {
   args: {
-    variant: 'danger',
+    variant: 'destructive',
     children: 'Delete Account',
   },
 }
 
 export const Small: Story = {
   args: {
-    size: 'small',
-    children: 'Small Button',
+    size: 'default',
+    children: 'Default Button',
   },
 }
 
 export const Medium: Story = {
   args: {
-    size: 'medium',
-    children: 'Medium Button',
+    size: 'icon',
+    children: 'Icon Button',
   },
 }
 
 export const Large: Story = {
   args: {
-    size: 'large',
-    children: 'Large Button',
-  },
-}
-
-export const Disabled: Story = {
-  args: {
-    variant: 'primary',
-    children: 'Disabled Button',
-    disabled: true,
+    size: 'icon-lg',
+    children: 'Large Icon Button',
   },
 }
