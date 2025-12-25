@@ -10,9 +10,12 @@ export default function Header() {
           {/* Logo and brand */}
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <h1 className="text-xl font-bold text-gray-900">
+              <Link
+                to="/"
+                className="text-xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
+              >
                 AI Document Q&A
-              </h1>
+              </Link>
             </div>
           </div>
 
@@ -37,7 +40,9 @@ export default function Header() {
             <Button variant="outline" size="sm">
               Sign In
             </Button>
-            <Button size="sm">Get Started</Button>
+            <Link to="/chat">
+              <Button size="sm">Start Chat</Button>
+            </Link>
           </div>
         </div>
       </div>

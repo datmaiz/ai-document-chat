@@ -5,6 +5,7 @@ import {
   HeroBanner,
   NavigationSection,
 } from '@/components/home'
+import { Footer, Header } from '@/components/commons'
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -12,10 +13,14 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   return (
-    <div>
-      <HeroBanner />
-      <FeaturesSection />
-      <NavigationSection />
-    </div>
+    <>
+      <Header />
+      <div>
+        <HeroBanner />
+        <FeaturesSection />
+        <NavigationSection />
+      </div>
+      <Footer />
+    </>
   )
 }

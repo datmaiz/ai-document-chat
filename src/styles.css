@@ -132,7 +132,23 @@ code {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(0, 153, 102);
+  border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(16, 24, 40);
+  border-radius: 100rem;
 }

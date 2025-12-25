@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router'
+
 import { Button } from '@/components/ui/button'
 
 type NavigationCardProps = {
@@ -5,6 +7,7 @@ type NavigationCardProps = {
   description: string
   buttonText: string
   icon: string
+  href?: string
   onClick?: () => void
 }
 
@@ -13,6 +16,7 @@ function NavigationCard({
   description,
   buttonText,
   icon,
+  href,
   onClick,
 }: NavigationCardProps) {
   return (
@@ -20,9 +24,17 @@ function NavigationCard({
       <div className="text-4xl mb-4">{icon}</div>
       <h3 className="text-2xl font-bold text-gray-900 mb-3">{title}</h3>
       <p className="text-gray-600 mb-6 leading-relaxed">{description}</p>
-      <Button onClick={onClick} className="w-full" size="lg">
-        {buttonText}
-      </Button>
+      {href ? (
+        <Link to={href} className="block w-full">
+          <Button className="w-full" size="lg">
+            {buttonText}
+          </Button>
+        </Link>
+      ) : (
+        <Button onClick={onClick} className="w-full" size="lg">
+          {buttonText}
+        </Button>
+      )}
     </div>
   )
 }
@@ -46,10 +58,7 @@ export default function NavigationSection() {
       description:
         'Once your documents are uploaded, ask any questions about their content. Our AI will analyze and provide accurate, contextual answers.',
       buttonText: 'Start Asking',
-      onClick: () => {
-        // TODO: Navigate to chat/Q&A page
-        console.log('Navigate to Q&A page')
-      },
+      href: '/chat',
     },
     {
       icon: '📊',
@@ -84,6 +93,7 @@ export default function NavigationSection() {
               title={card.title}
               description={card.description}
               buttonText={card.buttonText}
+              href={card.href}
               onClick={card.onClick}
             />
           ))}
